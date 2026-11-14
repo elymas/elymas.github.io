@@ -16,70 +16,120 @@
       "학습",
       "퀴즈"
     ],
-    "status": "active"
+    "status": "active",
+    "preview": "/previews/project-1.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "TERMS — Five Cases",
     "description": "이름 하나에는 싸게, 범주 전체에는 비싸게 계약하고 조항을 감수하며 규칙을 철회하는 5개 Case 브라우저 공간 퍼즐.",
     "url": "https://elymas.github.io/terms/",
     "type": "game",
-    "techStack": ["HTML5", "Vanilla JavaScript", "GitHub Pages"],
-    "status": "active"
+    "techStack": [
+      "HTML5",
+      "Vanilla JavaScript",
+      "GitHub Pages"
+    ],
+    "status": "active",
+    "preview": "/previews/project-2.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "Claude Usage Dashboard",
     "description": "Claude Code token usage dashboard for teams. Collects daily usage from local JSONL logs via Collector, stores in Supabase, and visualizes team-wide metrics with charts, tables, and CSV export.",
     "url": "https://github.com/elymas/claude-usage-dashboard",
     "type": "app",
-    "techStack": ["Next.js", "TypeScript", "Supabase"],
-    "status": "active"
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase"
+    ],
+    "status": "active",
+    "preview": "/previews/dashboard-cover.svg",
+    "previewKind": "cover"
   },
   {
     "name": "AI Agent Seminar",
     "description": "A 6-week, 12-session brownbag seminar on operating AI as an agent system. Covers the adoption ladder from prompting to full AI operations, designed for all skill levels.",
     "url": "https://elymas.github.io/agent-seminar/",
     "type": "landing",
-    "techStack": ["HTML", "CSS", "JavaScript"],
-    "status": "active"
+    "techStack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "active",
+    "preview": "/previews/project-4.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "Solar System Simulator",
     "description": "Interactive 3D solar system simulator with realistic planetary orbits, textures, and camera controls. Explore the solar system in your browser.",
     "url": "https://elymas.github.io/solar-simulator/",
     "type": "app",
-    "techStack": ["Three.js", "TypeScript", "Vite"],
-    "status": "active"
+    "techStack": [
+      "Three.js",
+      "TypeScript",
+      "Vite"
+    ],
+    "status": "active",
+    "preview": "/previews/project-5.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "Floating & Archiving",
     "description": "A text-first archive of personal reflection. Essays and notes on the thoughts that drift up, kept in order rather than in a feed.",
     "url": "https://floaton.cloud",
     "type": "blog",
-    "techStack": ["Astro", "MDX", "Tailwind CSS"],
-    "status": "active"
+    "techStack": [
+      "Astro",
+      "MDX",
+      "Tailwind CSS"
+    ],
+    "status": "active",
+    "preview": "/previews/project-6.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "Superwork — AI 네이티브 개발 조직",
     "description": "기획·개발·검증·배포 전 과정을 AI 에이전트가 주도하는 AI 네이티브 개발 조직 랜딩 페이지. Workflow와 Team 섹션으로 구성된 한국어 사이트.",
     "url": "https://superworktf.github.io/Superwork_KTNasmedia/",
     "type": "landing",
-    "techStack": ["HTML", "CSS", "JavaScript"],
-    "status": "active"
+    "techStack": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "status": "active",
+    "preview": "/previews/project-7.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "아이디어톤 — Idea is All you need",
     "description": "AX전략실이 진행하는 전사 아이디어톤 \"Idea is All you need\" 소개 페이지. 행사 개요와 Superwork Workflow, 출시 앱 7종을 인터랙티브 3D 씬으로 소개하는 한국어 랜딩 페이지.",
     "url": "https://elymas.github.io/superwork-onepage/",
     "type": "landing",
-    "techStack": ["React", "Three.js", "TypeScript"],
-    "status": "active"
+    "techStack": [
+      "React",
+      "Three.js",
+      "TypeScript"
+    ],
+    "status": "active",
+    "preview": "/previews/project-8.webp",
+    "previewKind": "screenshot"
   },
   {
     "name": "Signal Note Research",
     "description": "공개 릴스와 YouTube 영상을 출처별로 정리하고, 영상의 주장·실행 규칙·검증 한계를 분리해 탐색할 수 있는 영상 리서치 아카이브.",
     "url": "https://elymas.github.io/signal-note/",
     "type": "app",
-    "techStack": ["React", "Vite", "JavaScript"],
-    "status": "active"
+    "techStack": [
+      "React",
+      "Vite",
+      "JavaScript"
+    ],
+    "status": "active",
+    "preview": "/previews/project-9.webp",
+    "previewKind": "screenshot"
   }
 ]

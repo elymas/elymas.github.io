@@ -2,295 +2,134 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
 import { getAllProjects } from '../utils/projects';
-
-// File order is the grid order — newest first by convention (see README).
+import '../styles/gallery.css';
 const projects = getAllProjects();
+const featuredPaths = ['/solar-simulator/', '/claude-journey/', '/terms/'];
+const featured = featuredPaths.flatMap((path) =>
+  projects.filter((project) => new URL(project.url).pathname === path),
+);
 ---
 
-<BaseLayout title="float on - elymas.github.io">
-  <!-- Hero Section — layered parallax depth, load-sequence entrance -->
-  <section class="relative overflow-hidden bg-paper dark:bg-ink" id="hero-section">
-    <!-- Background orbs — z-plane: back layer. Moved only by scroll and pointer;
-         they carry no animation of their own. -->
-    <div class="absolute inset-0 -z-10 overflow-hidden hero-layer-back" aria-hidden="true">
-      <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-paper-3/30 dark:bg-paper-3/10 blur-3xl"></div>
-      <div class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-paper-3/30 dark:bg-paper-3/10 blur-3xl"></div>
-    </div>
-
-    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-      <div class="text-center">
-        <!-- Cloud mark — ink-stamp reveal (step 1 in sequence) -->
-        <div class="flex justify-center mb-8 motion-stamp" id="hero-cloud" style="--motion-delay: 0ms">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 80 50"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="w-24 h-16 text-ink-quiet dark:text-surface-300"
-            aria-hidden="true"
-          >
-            <path d="M18 38c-4 0-7-2.6-7-6 0-3.2 2.2-5.6 5.4-6C16.4 18.4 22 14 28.5 14c5.6 0 10.4 3.4 12.2 8.4 1-.4 2-.6 3.2-.6 5 0 9 3.6 9 8.2 0 4.4-3.8 8-8.4 8H18z" />
-            <path d="M11 40c4 2.4 11 3.6 18 1 7-2.6 13-.4 19 2" opacity="0.4" />
-          </svg>
+<BaseLayout title="float on — A collection in motion">
+  <section class="gallery-hero" id="hero-section" aria-labelledby="hero-h1">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="gallery-shell hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> A PERSONAL INTERNET, IN PROGRESS</p>
+        <h1 id="hero-h1">Ideas take shape.<br /><em>Then float on.</em></h1>
+        <p class="hero-description">
+          작은 호기심에서 시작된 웹사이트와 도구, 그리고 실험들.<br class="desktop-break" /> 직접 만들고
+          기록한 프로젝트를 한곳에서 만나보세요.
+        </p>
+        <a class="explore-link" href="#projects"
+          >Explore the collection <span aria-hidden="true">↗</span></a
+        >
+        <div class="hero-index">
+          <span class="hero-count">{String(projects.length).padStart(2, '0')}</span><span
+            >PROJECTS & COUNTING<br />BUILT WITH CURIOSITY</span>
         </div>
-
-        <!-- H1 — NOT animated. This is the LCP element: gating it behind
-             .js-motion meant it painted at opacity 0 until the module script
-             ran, then took another 0.4s to arrive. The hero now has a fixed
-             anchor and everything else settles around it. -->
-        <h1
-          class="text-4xl sm:text-5xl lg:text-6xl font-serif text-ink dark:text-paper text-balance"
-          id="hero-h1"
+      </div>
+      <div class="hero-exhibit" aria-label="Featured project previews">
+        <div class="orbital-ring ring-one" aria-hidden="true"></div><div
+          class="orbital-ring ring-two"
+          aria-hidden="true"
         >
-          Archive for floating thoughts.
-        </h1>
-
-        <!-- Subtitle — paper-rise (step 3) -->
-        <p
-          class="text-lg text-ink-2 dark:text-surface-400 mt-4 max-w-xl mx-auto motion-fade-up text-balance"
-          id="hero-subtitle"
-          style="--motion-delay: 60ms"
-        >
-          A central hub for projects, blogs, and experiments hosted on GitHub Pages.
-        </p>
-
-        <!-- CTA — paper-rise with chevron nudge (step 4) -->
-        <a
-          href="#projects"
-          class="tap-slop inline-flex items-center gap-1.5 mt-8 text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors ink-press motion-fade-up"
-          id="hero-cta"
-          style="--motion-delay: 120ms; --tap-slop: -12px"
-        >
-          Browse projects
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="cta-chevron"
-          >
-            <path d="m6 9 6 6 6-6"/>
-          </svg>
-        </a>
-
-        <!-- Meta line — data-driven hub stats (step 5) -->
-        <p
-          class="mt-12 font-mono text-[11px] uppercase tracking-[0.18em] text-ink-2 dark:text-surface-400 motion-fade-up"
-          id="hero-meta"
-          style="--motion-delay: 180ms"
-        >
-          {projects.length} projects · elymas.github.io
-        </p>
+        </div>
+        <span class="exhibit-star" aria-hidden="true">✳</span>
+        {
+          featured.map((project, i) => (
+            <a
+              class={`floating-preview floating-${i}`}
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.name}`}
+            >
+              <div class="preview-chrome">
+                <>
+                  <span class="chrome-dots" aria-hidden="true">
+                    ● ● ●
+                  </span>
+                  <span>{new URL(project.url).pathname.replaceAll('/', '') || 'project'}</span>
+                  <span aria-hidden="true">↗</span>
+                </>
+              </div>
+              <img
+                src={project.preview}
+                alt=""
+                width="960"
+                height="640"
+                loading={i === 1 ? 'eager' : 'lazy'}
+                fetchpriority={i === 1 ? 'high' : 'auto'}
+              />
+            </a>
+          ))
+        }
+        <div class="exhibit-caption">
+          <span aria-hidden="true">↖</span> Small experiments. Real possibilities.
+        </div>
+      </div>
+      <button
+        class="motion-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Pause decorative motion"><span aria-hidden="true">Ⅱ</span> Pause motion</button
+      >
+    </div>
+    <div class="collection-strip">
+      <div class="gallery-shell">
+        <span>INDEPENDENT PROJECTS</span><span>CODE / PLAY / LEARN / EXPLORE</span><span
+          >SCROLL TO DISCOVER ↓</span>
       </div>
     </div>
   </section>
-
-  <!-- Divider — entrance on scroll -->
-  <div class="border-b border-paper-2 dark:border-surface-800 motion-fade-up scroll-entrance" id="section-divider"></div>
-
-  <!-- Projects Section — entrance choreography -->
-  <section id="projects" class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-20 scroll-mt-16">
-    <div class="mb-6 motion-fade-up" id="projects-heading">
-      <h2 class="text-2xl sm:text-3xl font-serif text-ink dark:text-paper text-balance">
-        Projects
-      </h2>
-      <p class="mt-2 text-ink-2 dark:text-surface-400">
-        Browse the collection of sites and applications — filter by type or search by keyword.
-      </p>
+  <section id="projects" class="gallery-shell collection-section scroll-mt-20">
+    <div class="collection-heading">
+      <div>
+        <p class="eyebrow">
+          THE COLLECTION / {String(projects.length).padStart(2, '0')} ENTRIES
+        </p><h2>Made to be explored<span>.</span></h2>
+      </div><p>배우고, 만들고, 실험한 것들. <br />마음에 드는 프로젝트를 열어보세요.</p>
     </div>
     <ProjectGrid projects={projects} />
   </section>
 </BaseLayout>
-
 <script>
-  // @MX:NOTE: [AUTO] Hero load-sequence + scroll-entrance + parallax + pointer tilt orchestration
-  // Zero dependencies — vanilla JS only. All motion respects prefers-reduced-motion.
-
-  // Live, not a snapshot. Read once at module scope, a mid-session change to the
-  // system setting never reached any of the guards below — the one place where
-  // the reader's answer arrives after the page has already decided.
-  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let prefersReducedMotion = motionQuery.matches;
-
-  // Teardown handle. boot() re-runs on every View Transition swap, and the
-  // window/document listeners it registers outlive the swapped-out DOM —
-  // measured at +1 window scroll listener per navigation, each one running a
-  // requestAnimationFrame on every scroll frame forever. Every listener below
-  // takes this signal; boot() aborts the previous one before registering again.
-  let teardown: AbortController | null = null;
-  let scrollObserver: IntersectionObserver | null = null;
-
-  // -------------------------------------------------------------------------
-  // 1. Hero page-load sequence — staggered ink-stamp / type-set / paper-rise
-  // -------------------------------------------------------------------------
-  function runHeroSequence() {
-    if (prefersReducedMotion) {
-      // Under reduced-motion: render all in final state immediately
-      document.querySelectorAll<HTMLElement>(
-        '#hero-cloud, #hero-subtitle, #hero-cta, #hero-meta'
-      ).forEach((el) => {
-        el.classList.add('is-visible');
-        el.style.setProperty('--motion-delay', '0ms');
-      });
-      return;
-    }
-
-    // 60ms steps, 0.4s animation. The H1 is not in this list — it is present
-    // from first paint — so the sequence settles at ~580ms around fixed type.
-    const steps = [
-      { id: 'hero-cloud',    delay: 0   },
-      { id: 'hero-subtitle', delay: 60  },
-      { id: 'hero-cta',      delay: 120 },
-      { id: 'hero-meta',     delay: 180 },
-    ];
-
-    steps.forEach(({ id, delay }) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      setTimeout(() => el.classList.add('is-visible'), delay);
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // 2. Scroll-entrance — IntersectionObserver fallback for non-scroll-timeline
-  //    browsers. Also drives the Projects heading.
-  //    F-3 fix: skip .scroll-entrance elements when native CSS scroll-timeline
-  //    is supported — the @supports block in global.css handles them directly,
-  //    and double-driving via IO would create redundant/conflicting animation.
-  // -------------------------------------------------------------------------
-  const hasNativeScrollTimeline = CSS.supports('animation-timeline', 'view()');
-
-  function initScrollEntrances() {
-    if (prefersReducedMotion) return;
-
-    // #projects-heading: always driven by IO (no .scroll-entrance class).
-    // #section-divider: has .scroll-entrance — skip if native timeline available.
-    const targets: HTMLElement[] = [];
-
-    const heading = document.getElementById('projects-heading');
-    if (heading) targets.push(heading);
-
-    // Only observe the divider with IO when scroll-timeline is NOT natively supported
-    if (!hasNativeScrollTimeline) {
-      const divider = document.getElementById('section-divider');
-      if (divider) targets.push(divider);
-    }
-
-    if (targets.length === 0) return;
-
-    scrollObserver?.disconnect();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
+  let cleanup: AbortController | undefined;
+  function initGallery() {
+    cleanup?.abort();
+    cleanup = new AbortController();
+    const hero = document.querySelector<HTMLElement>('.gallery-hero');
+    const button = document.querySelector<HTMLButtonElement>('.motion-toggle');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!hero || !button) return;
+    let paused = false;
+    const update = () => {
+      const stopped = paused || reduced.matches;
+      hero.classList.toggle('motion-paused', stopped);
+      button.setAttribute('aria-pressed', String(stopped));
+      button.disabled = reduced.matches;
+      button.setAttribute(
+        'aria-label',
+        stopped ? 'Resume decorative motion' : 'Pause decorative motion',
+      );
+      button.textContent = reduced.matches
+        ? 'Reduced motion'
+        : stopped
+          ? '▶ Play motion'
+          : 'Ⅱ Pause motion';
+    };
+    button.addEventListener(
+      'click',
+      () => {
+        paused = !paused;
+        update();
       },
-      { threshold: 0.1 }
+      { signal: cleanup.signal },
     );
-    scrollObserver = observer;
-
-    targets.forEach((el) => observer.observe(el));
+    reduced.addEventListener('change', update, { signal: cleanup.signal });
+    update();
   }
-
-  // -------------------------------------------------------------------------
-  // 3. Hero parallax — scroll drives --parallax-back (orb layer only)
-  //    The hero copy used to ride a second plane at 0.12×. The H1 is the LCP
-  //    element and the thing being read; moving it against the scroll fought
-  //    the reader on every scroll of every visit. Depth stays behind the type.
-  // -------------------------------------------------------------------------
-  function initHeroParallax() {
-    if (prefersReducedMotion) return;
-
-    const heroSection = document.getElementById('hero-section');
-    const layerBack = heroSection?.querySelector<HTMLElement>('.hero-layer-back');
-    if (!heroSection || !layerBack) return;
-
-    let ticking = false;
-
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        // Back layer (orbs) moves at 0.3× scroll speed → slower = deeper
-        layerBack!.style.setProperty('--parallax-back', `${window.scrollY * 0.3}px`);
-        ticking = false;
-      });
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true, signal: teardown!.signal });
-  }
-
-  // -------------------------------------------------------------------------
-  // 4. Pointer-driven hero parallax (desktop only, complementary to scroll)
-  // -------------------------------------------------------------------------
-  function initHeroPointerParallax() {
-    if (prefersReducedMotion) return;
-    // Disabled on touch-primary devices
-    if (window.matchMedia('(hover: none)').matches) return;
-
-    const heroSection = document.getElementById('hero-section');
-    const layerBack = heroSection?.querySelector<HTMLElement>('.hero-layer-back');
-    if (!heroSection || !layerBack) return;
-
-    let pointerTicking = false;
-
-    function onPointerMove(e: PointerEvent) {
-      if (pointerTicking) return;
-      pointerTicking = true;
-      requestAnimationFrame(() => {
-        const rect = heroSection!.getBoundingClientRect();
-        if (rect.height === 0) { pointerTicking = false; return; }
-        // Normalized -0.5 → 0.5 (horizontal axis only for pointer parallax)
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-
-        // CSS class rules compose scroll + pointer via CSS custom properties —
-        // never touch style.transform here so scroll parallax is never overridden.
-        // Background plane only: the hero copy no longer slides under the cursor.
-        layerBack!.style.setProperty('--parallax-pointer-x', `${nx * -18}px`);
-        pointerTicking = false;
-      });
-    }
-
-    function onPointerLeave() {
-      // Reset pointer custom property — CSS restores the scroll-only state
-      layerBack!.style.setProperty('--parallax-pointer-x', '0px');
-    }
-
-    heroSection.addEventListener('pointermove', onPointerMove, { passive: true, signal: teardown!.signal });
-    heroSection.addEventListener('pointerleave', onPointerLeave, { passive: true, signal: teardown!.signal });
-  }
-
-  // -------------------------------------------------------------------------
-  // Boot
-  // -------------------------------------------------------------------------
-  function boot() {
-    teardown?.abort();
-    teardown = new AbortController();
-    runHeroSequence();
-    initScrollEntrances();
-    initHeroParallax();
-    initHeroPointerParallax();
-  }
-
-  boot();
-  // Re-run on Astro View Transitions
-  document.addEventListener('astro:after-swap', boot);
-  // ...and when the reader changes the setting mid-session. boot() aborts its
-  // previous registrations first, so re-running is the whole reconfiguration.
-  motionQuery.addEventListener('change', () => {
-    prefersReducedMotion = motionQuery.matches;
-    boot();
-  });
+  initGallery();
+  document.addEventListener('astro:page-load', initGallery);
 </script>

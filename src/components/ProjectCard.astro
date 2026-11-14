@@ -1,4 +1,5 @@
 ---
+import ProjectPreview from './ProjectPreview.astro';
 import type { Project } from '../types/project';
 import { getTypeMeta, isRepositoryUrl, typeIcons } from '../utils/project-meta';
 
@@ -38,7 +39,7 @@ const linkIcon = isRepo
   : '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>';
 
 const cardBase = [
-  'group relative flex h-full flex-col rounded-xs border p-5 sm:p-6 card-surface',
+  'group relative flex h-full flex-col rounded-xs border p-5 sm:p-6 card-surface visual-card',
   'border-paper-3 dark:border-surface-700 bg-paper dark:bg-surface-800',
   // Only border-color here. Active cards also carry .card-press, whose
   // unlayered `transition` shorthand outranks this utility entirely — two
@@ -65,6 +66,7 @@ const typeIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
     data-search={haystack}
     aria-disabled="true"
   >
+    <ProjectPreview project={project} index={index} />
     <div class="mb-4 flex items-start justify-between gap-3">
       <span class:list={[typeChip]}>
         <Fragment set:html={typeIconSvg} />
@@ -104,6 +106,7 @@ const typeIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
       rel="noopener noreferrer"
       class:list={[cardBase, 'card-press']}
     >
+      <ProjectPreview project={project} index={index} />
       <div class="mb-4 flex items-start justify-between gap-3">
         <span class:list={[typeChip]}>
         <Fragment set:html={typeIconSvg} />

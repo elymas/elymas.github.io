@@ -1,0 +1,30 @@
+---
+import type { Project } from '../types/project';
+interface Props {
+  project: Project;
+  index: number;
+}
+const { project, index } = Astro.props;
+---
+
+<div class="project-preview" aria-hidden="true">
+  {
+    project.preview ? (
+      <img src={project.preview} alt="" width="960" height="640" loading="lazy" decoding="async" />
+    ) : (
+      <div class="preview-fallback">
+        <>
+          <span>float on / collection</span>
+          <strong>{project.name}</strong>
+        </>
+      </div>
+    )
+  }
+  <span class="preview-number">{String(index + 1).padStart(2, '0')}</span>
+  <span class="preview-kind"
+    >{
+      project.previewKind === 'cover' ? 'REPOSITORY' : project.preview ? 'SITE PREVIEW' : 'PROJECT'
+    }</span
+  >
+  <span class="preview-open">Explore project ↗</span>
+</div>

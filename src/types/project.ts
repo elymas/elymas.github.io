@@ -22,6 +22,9 @@ export interface Project {
   techStack: string[];
   /** Optional source repository, shown as a secondary link when present. */
   repository?: string;
+  /** Local, optimized screenshot or editorial cover. */
+  preview?: string;
+  previewKind?: 'screenshot' | 'cover';
   /** Optional free-form tags, included in search. */
   tags?: string[];
   status?: ProjectStatus;
