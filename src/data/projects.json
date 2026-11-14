@@ -1,5 +1,24 @@
 [
   {
+    "name": "클로드 정복 퀘스트 — Field Notes",
+    "description": "8개 주차·217개 장면·51개 퀴즈로 배우는 클로드 실습 여정. 네이비·코퍼 표지와 아이보리 기록집, 실습 체크·주문서 복사·학습 기록을 제공합니다.",
+    "url": "https://elymas.github.io/claude-journey/",
+    "type": "tutorial",
+    "techStack": [
+      "TypeScript",
+      "Vite",
+      "JavaScript"
+    ],
+    "repository": "https://github.com/elymas/claude-journey",
+    "tags": [
+      "Claude",
+      "AI Agent",
+      "학습",
+      "퀴즈"
+    ],
+    "status": "active"
+  },
+  {
     "name": "TERMS — Five Cases",
     "description": "이름 하나에는 싸게, 범주 전체에는 비싸게 계약하고 조항을 감수하며 규칙을 철회하는 5개 Case 브라우저 공간 퍼즐.",
     "url": "https://elymas.github.io/terms/",
