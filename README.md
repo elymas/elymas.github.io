@@ -11,6 +11,16 @@ A personal portfolio hub built with Astro 6, serving as a central gateway to all
 
 ---
 
+## Current Design
+
+The hub uses a sage-green and ivory editorial gallery, with a coordinated dark theme. Project cards show local site screenshots or an original editorial cover for repository-only projects. The hero layers three linked preview windows with gentle floating and orbital motion.
+
+- **Dynamic project count:** The hero count (`09` at the time of this update) and collection heading are generated from `getAllProjects().length`, sourced from `src/data/projects.json`. They are not hard-coded. Counts include every registry entry, including archived and coming-soon projects; single-digit totals are padded with a leading zero.
+- **Update timing:** Adding or removing a registry entry and deploying rebuilds the totals. The static site does not poll GitHub or discover repositories automatically. Search and category filters change the toolbar result count only; the hero remains the total collection size.
+- **Preview images:** `preview` points to a local asset under `public/previews/`; `previewKind` distinguishes a site screenshot from a graphic cover. Missing images use a typographic cover when no preview is configured. Screenshots are saved snapshots, not live embeds, and must be refreshed when the linked site's appearance changes. See [preview asset notes](public/previews/README.md).
+- **Motion:** Pause/Play controls decorative hero motion. The system's `prefers-reduced-motion` setting disables it. The three featured projects are selected by URL in `src/pages/index.astro`, independent of registry ordering.
+- **Verified behavior:** Responsive layouts from 320px to 1440px, light/dark themes, search, type filters, empty results, image loading, and motion pause/reduced-motion were checked for the gallery release.
+
 ## Tech Stack
 
 | Technology | Version | Purpose |
@@ -78,11 +88,14 @@ Sub-projects are managed through a single JSON file. To add a new project:
   "type": "landing",
   "techStack": ["React", "TypeScript"],
   "tags": ["threejs", "visualization"],
-  "status": "active"
+  "status": "active",
+  "preview": "/previews/my-new-project.webp",
+  "previewKind": "screenshot"
 }
 ```
 
-3. Commit and push to `main` — the site redeploys automatically.
+3. If using a preview, save an optimized screenshot (recommended: 960 × 640 WebP) or SVG cover in `public/previews/` and set its path. Otherwise, omit both preview fields for the typographic fallback.
+4. Commit and push to `main` — the site redeploys automatically, including the project totals.
 
 ### Field reference
 
@@ -93,6 +106,8 @@ Sub-projects are managed through a single JSON file. To add a new project:
 | `url` | ✓ | Primary link — live site, or the repository if there is no site (repo links automatically get a GitHub mark) |
 | `type` | ✓ | Category — drives the filter chips and card badge (see below) |
 | `techStack` | ✓ | Tech chips shown in mono at the card bottom |
+| `preview` | – | Local preview asset path, e.g. `/previews/my-project.webp`; omit for a typographic cover |
+| `previewKind` | – | `"screenshot"` for site captures or `"cover"` for repository artwork |
 | `repository` | – | Secondary source-code link; renders a small code icon on the card |
 | `tags` | – | Free-form keywords, included in search only |
 | `status` | – | `"active"` (default), `"coming-soon"` (badge, no link), `"archived"` (dimmed) |
@@ -130,15 +145,16 @@ To enable GitHub Pages for this repository:
 ```
 github-pages/
 ├── src/
-│   ├── components/        # Astro components (Header, Footer, ProjectCard, ProjectGrid, ThemeToggle)
+│   ├── components/        # Astro components (Header, Footer, ProjectCard, ProjectPreview, ProjectGrid, ThemeToggle)
 │   │                       # ProjectGrid includes the filter/search toolbar
 │   ├── layouts/           # Base page layout
 │   ├── pages/             # index.astro (home page)
 │   ├── data/              # projects.json (project registry)
 │   ├── types/             # TypeScript interfaces
 │   ├── utils/             # Data loading utilities + type registry (project-meta.ts)
-│   └── styles/            # global.css (Tailwind CSS v4)
+│   └── styles/            # global.css (Tailwind CSS v4), gallery.css (visual gallery)
 ├── public/
+│   ├── previews/          # Optimized screenshots, graphic cover, asset notes
 │   └── favicon.svg
 ├── astro.config.mjs       # Astro configuration
 ├── package.json
