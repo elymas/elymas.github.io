@@ -131,5 +131,25 @@
     "status": "active",
     "preview": "/previews/project-9.webp",
     "previewKind": "screenshot"
+  },
+  {
+    "name": "FRAME / NOTES",
+    "description": "세로 영상 한 편과 그 영상을 만든 프롬프트를 함께 읽는 한국어 연출 노트. 51개 장면마다 제출한 프롬프트, 실제 관찰 결과, 참조 이미지, 세로 MP4 다운로드를 담았습니다.",
+    "url": "https://elymas.github.io/promptwise-guide/",
+    "type": "docs",
+    "techStack": [
+      "Astro",
+      "TypeScript",
+      "GitHub Pages"
+    ],
+    "repository": "https://github.com/elymas/promptwise-guide",
+    "tags": [
+      "프롬프트",
+      "영상",
+      "연출"
+    ],
+    "status": "active",
+    "preview": "/previews/project-10.webp",
+    "previewKind": "screenshot"
   }
 ]
