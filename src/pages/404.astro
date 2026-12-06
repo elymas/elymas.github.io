@@ -2,6 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
+<script is:inline>
+  // FRAME / NOTES moved from /promptwise-guide/ to /frame-notes/ on 2026-12-07; keep old links working.
+  if (/^\/promptwise-guide(\/|$)/.test(location.pathname)) location.replace('/frame-notes' + location.pathname.slice(17) + location.search + location.hash);
+</script>
 <BaseLayout title="Page Not Found - float on">
   <section class="relative flex flex-1 flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
     <!-- Background orb — same depth language as hero -->
