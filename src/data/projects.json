@@ -1,5 +1,23 @@
 [
   {
+    "name": "Family Trip",
+    "description": "가족 여행 계획을 여행별로 모아 두는 가족 전용 허브. 내용은 암호화되어 있으며 가족 비밀번호로만 열립니다.",
+    "url": "https://elymas.github.io/family-trip/",
+    "type": "app",
+    "techStack": [
+      "JavaScript",
+      "Web Crypto",
+      "Kakao Maps"
+    ],
+    "tags": [
+      "가족",
+      "여행"
+    ],
+    "status": "active",
+    "preview": "/previews/family-trip-cover.svg",
+    "previewKind": "cover"
+  },
+  {
     "name": "클로드 정복 퀘스트 — Field Notes",
     "description": "8개 주차·217개 장면·51개 퀴즈로 배우는 클로드 실습 여정. 네이비·코퍼 표지와 아이보리 기록집, 실습 체크·주문서 복사·학습 기록을 제공합니다.",
     "url": "https://elymas.github.io/claude-journey/",
